@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#d3e6ae">
+<title>함께 읽는 성경 &amp; 기도 기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --g:#d3e6ae;--g-soft:#eaf4cc;--g-deep:#5a8f1a;--g-text:#2d4a0a;--g-border:#90b84a;
+  --sky:#b8dff7;--sky-soft:#dff0fb;--sky-deep:#5ab3e8;--sky-text:#0d5580;--sky-border:#7ec8f0;
+  --gold:#f5c842;--gold-soft:#fef6cc;--gold-deep:#c9980a;--gold-text:#7a5a00;--gold-border:#f0d870;
+  --bg:#f2f8e8;--card:#fff;--txt:#2d4020;--txt2:#5a7040;--txt3:#9ab070;
+  --r:14px;--r-lg:20px;--r-xl:26px;
+}
+html,body{min-height:100%;background:var(--bg);font-family:'Nunito',sans-serif;color:var(--txt)}
+.app{max-width:960px;margin:0 auto;padding:.75rem;padding-bottom:3rem}
+
+/* HEADER */
+.header{background:var(--card);border-radius:var(--r-xl);border:2.5px solid var(--g-border);padding:11px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.logo{font-size:15px;font-weight:900;color:var(--g-text);display:flex;align-items:center;gap:9px}
+.logo-icon{width:30px;height:30px;background:var(--g);border-radius:50%;border:2px solid var(--g-deep);flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center}
+.logo-icon::before,.logo-icon::after{content:'';position:absolute;background:var(--g-text);border-radius:3px}
+.logo-icon::before{width:4px;height:16px}
+.logo-icon::after{width:14px;height:4px}
+.save-b{font-size:11px;padding:4px 11px;border-radius:999px;background:var(--g-soft);color:var(--g-text);font-weight:700;border:1.5px solid var(--g-border)}
+
+/* LOGIN */
+.login-box{background:var(--card);border-radius:var(--r-xl);border:2.5px solid var(--sky-border);padding:13px 16px;margin-bottom:10px}
+.login-title{font-size:13px;font-weight:800;color:var(--sky-text);margin-bottom:8px}
+.login-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.login-row input{flex:1;min-width:100px;max-width:180px;font-size:14px;height:38px;border-radius:999px;padding:0 14px;border:2px solid var(--sky-border);background:var(--sky-soft);color:var(--txt);font-family:'Nunito',sans-serif;font-weight:600;outline:none}
+.login-row input:focus{border-color:var(--sky-deep);background:#fff}
+.join-btn{padding:8px 18px;font-size:13px;border-radius:999px;background:var(--g);border:2px solid var(--g-deep);color:var(--g-text);cursor:pointer;font-weight:800;font-family:'Nunito',sans-serif;touch-action:manipulation}
+.join-btn:active{background:var(--g-deep);color:#fff}
+.cur-b{font-size:11px;color:var(--g-text);font-weight:700;padding:5px 11px;background:var(--g-soft);border-radius:999px;border:1.5px solid var(--g-border)}
+
+/* MEMBER TABS */
+.mtabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.mtab{display:flex;align-items:center;gap:5px;padding:7px 13px;font-size:12px;font-weight:800;background:var(--card);border:2px solid var(--g-border);border-radius:999px;cursor:pointer;color:var(--txt2);font-family:'Nunito',sans-serif;touch-action:manipulation}
+.mtab .av{width:22px;height:22px;border-radius:50%;background:var(--g-soft);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:var(--g-text);flex-shrink:0}
+.mtab.active{background:var(--g);border-color:var(--g-deep);color:var(--g-text)}
+.mtab.active .av{background:#fff}
+.mtab.ov-t{border-color:var(--sky-border);color:var(--sky-text)}
+.mtab.ov-t.active{background:var(--sky);border-color:var(--sky-deep);color:var(--sky-text)}
+.mtab:active{opacity:.8}
+.mpanel{display:none}.mpanel.active{display:block}
+.pw{background:var(--card);border-radius:var(--r-xl);border:2.5px solid var(--g-border);padding:13px}
+
+/* SUBTABS */
+.stabs{display:flex;gap:5px;margin-bottom:11px;flex-wrap:wrap}
+.stab{padding:7px 16px;font-size:12px;font-weight:800;border-radius:999px;cursor:pointer;font-family:'Nunito',sans-serif;touch-action:manipulation;border:2px solid var(--g-border);background:var(--g-soft);color:var(--g-text)}
+.stab.prayer-tab{background:var(--sky-soft);border-color:var(--sky-border);color:var(--sky-text)}
+.stab.talent-tab{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-text)}
+.stab.active-bible{background:var(--g);border-color:var(--g-deep)}
+.stab.active-prayer{background:var(--sky-deep);border-color:var(--sky-text);color:#fff}
+.stab.active-talent{background:var(--gold);border-color:var(--gold-deep);color:var(--gold-text)}
+.stab:active{opacity:.8}
+.stc{display:none}.stc.active{display:block}
+
+/* WEEKLY BANNER */
+.wb{background:var(--g-soft);border:2px solid var(--g-border);border-radius:var(--r-lg);padding:9px 12px;margin-bottom:11px}
+.wb.sky{background:var(--sky-soft);border-color:var(--sky-border)}
+.wb-title{font-size:11px;font-weight:800;color:var(--g-text);margin-bottom:6px}
+.wb.sky .wb-title{color:var(--sky-text)}
+.wb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:4px}
+.wb-cell{background:var(--card);border-radius:var(--r);padding:5px 7px;border:1.5px solid var(--g-border);text-align:center}
+.wb.sky .wb-cell{border-color:var(--sky-border)}
+.wb-wk{font-size:9px;color:var(--g-text);font-weight:700;margin-bottom:1px}
+.wb.sky .wb-wk{color:var(--sky-text)}
+.wb-val{font-size:15px;font-weight:900;color:var(--g-deep)}
+.wb.sky .wb-val{color:var(--sky-deep)}
+.wb-unit{font-size:9px;color:var(--txt3);font-weight:600;margin-left:1px}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:9px}
+.sc{background:var(--g-soft);border-radius:var(--r-lg);padding:8px 11px;border:1.5px solid var(--g-border)}
+.sc-lbl{font-size:10px;color:var(--g-text);font-weight:700;margin-bottom:1px}
+.sc-val{font-size:20px;font-weight:900;color:var(--g-deep)}
+.sc-val span{font-size:10px;font-weight:600;color:var(--txt2);margin-left:2px}
+.psc{background:var(--sky-soft);border-radius:var(--r-lg);padding:8px 11px;border:1.5px solid var(--sky-border)}
+.psc-lbl{font-size:10px;color:var(--sky-text);font-weight:700;margin-bottom:1px}
+.psc-val{font-size:20px;font-weight:900;color:var(--sky-deep)}
+.psc-val span{font-size:10px;font-weight:600;color:var(--txt2);margin-left:2px}
+
+/* PROGRESS */
+.prog-wrap{background:var(--g-soft);border-radius:999px;padding:8px 13px;margin-bottom:9px;display:flex;align-items:center;gap:9px;border:1.5px solid var(--g-border)}
+.prog-out{flex:1;height:10px;background:#c4dba0;border-radius:999px;overflow:hidden}
+.prog-in{height:100%;background:var(--g-deep);border-radius:999px;transition:width .4s}
+.prog-pct{font-size:12px;color:var(--g-text);font-weight:800;min-width:32px;text-align:right}
+
+/* FILTER */
+.fr{display:flex;gap:5px;margin-bottom:8px;align-items:center;flex-wrap:wrap}
+.fb{padding:5px 12px;font-size:12px;border:2px solid var(--g-border);border-radius:999px;background:var(--card);color:var(--g-text);cursor:pointer;font-weight:700;font-family:'Nunito',sans-serif;touch-action:manipulation}
+.fb.active{background:var(--g);border-color:var(--g-deep)}
+.fb:active{opacity:.8}
+.tot-b{margin-left:auto;background:var(--g-soft);border:1.5px solid var(--g-border);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--g-text);font-weight:800}
+
+/* BIBLE LIST */
+.ts{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g-text);margin-bottom:5px;padding-bottom:4px;border-bottom:2px dashed var(--g-border)}
+.tsec{margin-bottom:1rem}
+.br{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1.5px dashed var(--g-soft)}
+.bn{font-size:11px;font-weight:700;color:var(--txt);width:80px;min-width:80px;padding-top:5px}
+.chs{display:flex;flex-wrap:wrap;gap:3px;flex:1}
+.cb{width:28px;height:28px;font-size:11px;font-weight:700;border:2px solid var(--sky-border);border-radius:9px;background:var(--card);color:var(--sky-text);cursor:pointer;font-family:'Nunito',sans-serif;touch-action:manipulation;transition:transform .1s}
+.cb:active{transform:scale(.88)}
+.cb.read{background:var(--g);border-color:var(--g-deep);color:var(--g-text)}
+.cb.read-today{background:var(--g-deep);border-color:var(--g-text);color:#fff}
+
+/* CALENDAR */
+.cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;flex-wrap:wrap;gap:6px}
+.cal-nav{display:flex;align-items:center;gap:7px}
+.cn-btn{width:32px;height:32px;border:2px solid var(--sky-border);border-radius:50%;background:var(--sky-soft);cursor:pointer;font-size:16px;color:var(--sky-text);display:flex;align-items:center;justify-content:center;font-weight:800;touch-action:manipulation}
+.cn-btn:active{background:var(--sky)}
+.cal-m{font-size:14px;font-weight:800;color:var(--sky-text)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cdh{padding:6px 0;text-align:center;font-size:10px;font-weight:800;color:var(--sky-text);background:var(--sky-soft);border-radius:8px}
+.cdh.sun{color:#c05050;background:#ffecec}
+.cal-cell{background:var(--card);padding:5px 3px;min-height:60px;display:flex;flex-direction:column;gap:2px;border-radius:var(--r);border:1.5px solid var(--g-soft)}
+.cal-cell.empty{background:transparent;border-color:transparent}
+.cal-cell.tod{border:2.5px solid var(--g-deep);background:var(--g-soft)}
+.cd{font-size:10px;font-weight:800;color:var(--txt)}
+.sun-c .cd{color:#c05050}.sat-c .cd{color:var(--sky-text)}
+.pi-w{display:flex;align-items:center;gap:2px;margin-top:1px}
+.pi{width:34px;height:20px;font-size:12px;border:1.5px solid var(--sky-border);border-radius:7px;background:var(--sky-soft);color:var(--sky-text);text-align:center;padding:0 2px;font-family:'Nunito',sans-serif;font-weight:700;outline:none}
+.pi:focus{border-color:var(--sky-deep);background:#fff}
+.pi.hv{background:var(--g-soft);border-color:var(--g-border);color:var(--g-text);font-weight:800}
+.pi-u{font-size:9px;color:var(--txt3);font-weight:700}
+
+/* TALENT */
+.talent-total-card{background:var(--gold-soft);border:2.5px solid var(--gold-border);border-radius:var(--r-xl);padding:13px 16px;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tt-left{font-size:13px;font-weight:800;color:var(--gold-text)}
+.tt-num{font-size:32px;font-weight:900;color:var(--gold-deep)}
+.tt-num span{font-size:13px;font-weight:700;color:var(--gold-text);margin-left:3px}
+.tt-sub{font-size:10px;color:var(--gold-text);opacity:.7;margin-top:2px}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px}
+.tw-card{background:var(--card);border:2px solid var(--gold-border);border-radius:var(--r-lg);padding:9px 11px}
+.tw-wk{font-size:9px;font-weight:800;color:var(--gold-text);margin-bottom:4px}
+.tw-row{display:flex;justify-content:space-between;font-size:11px;color:var(--txt2);font-weight:600;margin-bottom:2px}
+.tw-row b{color:var(--gold-deep);font-weight:800}
+.tw-tot{margin-top:5px;padding-top:5px;border-top:1.5px dashed var(--gold-border);display:flex;justify-content:space-between;align-items:center}
+.tw-tot-lbl{font-size:11px;font-weight:800;color:var(--gold-text)}
+.tw-tot-val{font-size:16px;font-weight:900;color:var(--gold-deep)}
+.coin{display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:50%;border:1.5px solid var(--gold-deep);vertical-align:middle;margin-right:2px}
+
+/* OVERVIEW */
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.ov-card{background:var(--card);border:2px solid var(--g-border);border-radius:var(--r-xl);padding:11px}
+.ov-nr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ov-av{width:30px;height:30px;border-radius:50%;background:var(--g-soft);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--g-text);border:2px solid var(--g-border);flex-shrink:0}
+.ov-un{font-size:13px;font-weight:800;color:var(--txt)}
+.ov-mp{height:7px;background:var(--g-soft);border-radius:999px;overflow:hidden;margin-bottom:5px}
+.ov-mi{height:100%;background:var(--g-deep);border-radius:999px}
+.ov-info{display:flex;gap:7px;font-size:11px;color:var(--txt2);font-weight:700;flex-wrap:wrap}
+.ov-info b{color:var(--g-text)}
+.ov-talent{display:inline-flex;align-items:center;gap:3px;background:var(--gold-soft);border:1.5px solid var(--gold-border);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;color:var(--gold-text);margin-top:4px}
+
+.ro-note{font-size:11px;color:var(--sky-text);font-weight:700;padding:5px 11px;background:var(--sky-soft);border-radius:999px;display:inline-block;margin-bottom:8px;border:1.5px solid var(--sky-border)}
+.empty-st{text-align:center;padding:3rem 1rem;color:var(--txt3);font-size:13px;font-weight:700}
+
+.delete-zone{margin-top:2rem;padding-top:1.2rem;border-top:1.5px dashed var(--g-border);display:flex;justify-content:center}
+.delete-btn{padding:10px 22px;font-size:13px;font-weight:800;border-radius:999px;background:#fff5f5;border:2px solid #f5a0a0;color:#b03030;cursor:pointer;font-family:'Nunito',sans-serif;touch-action:manipulation;display:flex;align-items:center;transition:all .12s}
+.delete-btn:active{background:#ffecec;border-color:#b03030}
+
+@media(max-width:480px){
+  .app{padding:.5rem;padding-bottom:3rem}
+  .bn{width:70px;min-width:70px;font-size:10px}
+  .cb{width:26px;height:26px;font-size:10px}
+  .tw-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+  .cal-cell{min-height:54px}
+  .pi{width:30px}
+  .logo{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo"><div class="logo-icon"></div>함께 읽는 성경 &amp; 기도 기록</div>
+    <span class="save-b" id="save-b">준비됨</span>
+  </div>
+  <div class="login-box">
+    <div class="login-title">내 이름으로 시작하기</div>
+    <div class="login-row">
+      <input type="text" id="ni" placeholder="이름을 써봐요!" maxlength="10">
+      <button class="join-btn" id="join-btn">참여하기</button>
+      <span id="cb" style="display:none" class="cur-b"></span>
+    </div>
+  </div>
+  <div id="mtabs-wrap"></div>
+  <div id="mpanels-wrap"></div>
+</div>
+
+<script>
+/* ── BOOKS ── */
+const BOOKS=[
+  {name:"창세기",ch:50,t:"ot"},{name:"출애굽기",ch:40,t:"ot"},{name:"레위기",ch:27,t:"ot"},
+  {name:"민수기",ch:36,t:"ot"},{name:"신명기",ch:34,t:"ot"},{name:"여호수아",ch:24,t:"ot"},
+  {name:"사사기",ch:21,t:"ot"},{name:"룻기",ch:4,t:"ot"},{name:"사무엘상",ch:31,t:"ot"},
+  {name:"사무엘하",ch:24,t:"ot"},{name:"열왕기상",ch:22,t:"ot"},{name:"열왕기하",ch:25,t:"ot"},
+  {name:"역대상",ch:29,t:"ot"},{name:"역대하",ch:36,t:"ot"},{name:"에스라",ch:10,t:"ot"},
+  {name:"느헤미야",ch:13,t:"ot"},{name:"에스더",ch:10,t:"ot"},{name:"욥기",ch:42,t:"ot"},
+  {name:"시편",ch:150,t:"ot"},{name:"잠언",ch:31,t:"ot"},{name:"전도서",ch:12,t:"ot"},
+  {name:"아가",ch:8,t:"ot"},{name:"이사야",ch:66,t:"ot"},{name:"예레미야",ch:52,t:"ot"},
+  {name:"예레미야애가",ch:5,t:"ot"},{name:"에스겔",ch:48,t:"ot"},{name:"다니엘",ch:12,t:"ot"},
+  {name:"호세아",ch:14,t:"ot"},{name:"요엘",ch:3,t:"ot"},{name:"아모스",ch:9,t:"ot"},
+  {name:"오바댜",ch:1,t:"ot"},{name:"요나",ch:4,t:"ot"},{name:"미가",ch:7,t:"ot"},
+  {name:"나훔",ch:3,t:"ot"},{name:"하박국",ch:3,t:"ot"},{name:"스바냐",ch:3,t:"ot"},
+  {name:"학개",ch:2,t:"ot"},{name:"스가랴",ch:14,t:"ot"},{name:"말라기",ch:4,t:"ot"},
+  {name:"마태복음",ch:28,t:"nt"},{name:"마가복음",ch:16,t:"nt"},{name:"누가복음",ch:24,t:"nt"},
+  {name:"요한복음",ch:21,t:"nt"},{name:"사도행전",ch:28,t:"nt"},{name:"로마서",ch:16,t:"nt"},
+  {name:"고린도전서",ch:16,t:"nt"},{name:"고린도후서",ch:13,t:"nt"},{name:"갈라디아서",ch:6,t:"nt"},
+  {name:"에베소서",ch:6,t:"nt"},{name:"빌립보서",ch:4,t:"nt"},{name:"골로새서",ch:4,t:"nt"},
+  {name:"데살로니가전서",ch:5,t:"nt"},{name:"데살로니가후서",ch:3,t:"nt"},{name:"디모데전서",ch:6,t:"nt"},
+  {name:"디모데후서",ch:4,t:"nt"},{name:"디도서",ch:3,t:"nt"},{name:"빌레몬서",ch:1,t:"nt"},
+  {name:"히브리서",ch:13,t:"nt"},{name:"야고보서",ch:5,t:"nt"},{name:"베드로전서",ch:5,t:"nt"},
+  {name:"베드로후서",ch:3,t:"nt"},{name:"요한일서",ch:5,t:"nt"},{name:"요한이서",ch:1,t:"nt"},
+  {name:"요한삼서",ch:1,t:"nt"},{name:"유다서",ch:1,t:"nt"},{name:"요한계시록",ch:22,t:"nt"}
+];
+const TOTAL = BOOKS.reduce((a,b)=>a+b.ch,0);
+const SK = 'bible-local-v1';
+const today = new Date();
+const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+
+/* ── STATE ── */
+let D = {members:[], bible:{}, prayer:{}};
+let members = [];
+let aTab = '__ov__';
+let curUser = '';
+let calSt = {};
+let _f = {};
+
+/* ── STORAGE ── */
+function loadLocal() {
+  try {
+    const r = localStorage.getItem(SK);
+    if (r) { D = JSON.parse(r); members = D.members||[]; }
+  } catch(e) {}
+}
+function saveLocal() {
+  try {
+    localStorage.setItem(SK, JSON.stringify(D));
+    const b = document.getElementById('save-b');
+    if (b) { b.textContent = '저장됨'; b.style.background='var(--g-soft)'; }
+  } catch(e) {}
+}
+
+/* ── JOIN ── */
+document.getElementById('join-btn').addEventListener('click', join);
+document.getElementById('ni').addEventListener('keydown', e => { if(e.key==='Enter') join(); });
+
+function join() {
+  const n = document.getElementById('ni').value.trim();
+  if (!n) { alert('이름을 입력해요!'); return; }
+  if (!members.includes(n)) members.push(n);
+  D.members = members;
+  if (!D.bible[n]) D.bible[n] = {};
+  if (!D.prayer[n]) D.prayer[n] = {};
+  curUser = n;
+  document.getElementById('ni').value = '';
+  const b = document.getElementById('cb');
+  b.textContent = n+'님으로 접속 중'; b.style.display='inline-flex';
+  aTab = n;
+  saveLocal();
+  fullRender();
+}
+
+/* ── DATE HELPERS ── */
+function dateStr(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function mondayOf(ds) {
+  const d = new Date(ds+'T00:00:00'), day = d.getDay();
+  const diff = day===0 ? -6 : 1-day;
+  return dateStr(new Date(d.getFullYear(), d.getMonth(), d.getDate()+diff));
+}
+function getWeeksInMonth(y, m) {
+  const weeks=[], seen=new Set(), dim=new Date(y,m+1,0).getDate();
+  for (let d=1; d<=dim; d++) {
+    const k = mondayOf(`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`);
+    if (!seen.has(k)) {
+      seen.add(k);
+      const mon=new Date(k+'T00:00:00'), sat=new Date(mon);
+      sat.setDate(mon.getDate()+6);
+      weeks.push({key:k, monDate:mon, satDate:sat,
+        label:`${mon.getMonth()+1}/${mon.getDate()}~${sat.getMonth()+1}/${sat.getDate()}`});
+    }
+  }
+  return weeks;
+}
+function getAllWeeks(name) {
+  const pd=D.prayer[name]||{}, bd=D.bible[name]||{};
+  const seen=new Set();
+  Object.keys(pd).forEach(dk => { if(pd[dk]>0) seen.add(mondayOf(dk)); });
+  /* ★ bible 값은 {date:'2025-05-01'} 또는 숫자 1 두 형태 모두 처리 */
+  Object.values(bd).forEach(v => {
+    const ds = v && typeof v==='object' ? v.date : null;
+    if (ds) seen.add(mondayOf(ds));
+  });
+  seen.add(mondayOf(todayStr));
+  return Array.from(seen).sort().map(k => {
+    const mon=new Date(k+'T00:00:00'), sat=new Date(mon);
+    sat.setDate(mon.getDate()+6);
+    return {key:k, monDate:mon, satDate:sat,
+      label:`${mon.getMonth()+1}/${mon.getDate()}~${sat.getMonth()+1}/${sat.getDate()}`};
+  });
+}
+
+/* 날짜 비교: satDate 당일 23:59까지 포함 */
+function inRange(ds, mon, sat) {
+  const d = new Date(ds+'T00:00:00');
+  const satEnd = new Date(sat); satEnd.setHours(23,59,59,999);
+  return d >= mon && d <= satEnd;
+}
+
+function getPrayMin(name, mon, sat) {
+  const pd=D.prayer[name]||{}; let t=0;
+  const cur=new Date(mon);
+  const satEnd=new Date(sat); satEnd.setHours(23,59,59,999);
+  while (cur<=satEnd) {
+    const dk=dateStr(cur);
+    if (pd[dk]) t+=Number(pd[dk]);
+    cur.setDate(cur.getDate()+1);
+  }
+  return t;
+}
+
+/* ★ 핵심 수정: bible 값이 {date} 객체인 경우만 날짜 집계, 숫자(구버전)는 주 전체에 포함 */
+function getBibleCh(name, mon, sat) {
+  const bd=D.bible[name]||{}; let cnt=0;
+  Object.values(bd).forEach(v => {
+    if (v && typeof v==='object' && v.date) {
+      if (inRange(v.date, mon, sat)) cnt++;
+    } else if (v===1 || v===true) {
+      /* 날짜 정보 없는 구버전 데이터는 오늘 날짜 기준 현재 주에만 카운트 */
+      if (inRange(todayStr, mon, sat)) cnt++;
+    }
+  });
+  return cnt;
+}
+
+/* 전체 성경 읽은 장 수 (날짜 무관) */
+function totalReadCh(name) {
+  const bd=D.bible[name]||{}; let cnt=0;
+  Object.values(bd).forEach(v => { if(v) cnt++; });
+  return cnt;
+}
+
+/* 전체 기도 합계 (날짜 무관) */
+function totalPrayMin(name) {
+  const pd=D.prayer[name]||{}; let t=0;
+  Object.values(pd).forEach(v => { t+=Number(v)||0; });
+  return t;
+}
+
+/* ── RENDER ── */
+function fullRender() { renderTabs(); renderAllPanels(); }
+
+function renderTabs() {
+  const wrap=document.getElementById('mtabs-wrap');
+  if (!members.length) {
+    wrap.innerHTML='<div class="empty-st">아직 아무도 없어요! 이름을 입력하고 참여하기를 눌러봐요.</div>';
+    return;
+  }
+  let h='<div class="mtabs">';
+  h+=`<button class="mtab ov-t${aTab==='__ov__'?' active':''}" data-tab="__ov__">전체 현황</button>`;
+  members.forEach(n => {
+    h+=`<button class="mtab${aTab===n?' active':''}" data-tab="${n}"><span class="av">${n.slice(0,2)}</span>${n}${n===curUser?' (나)':''}</button>`;
+  });
+  h+='</div>';
+  wrap.innerHTML=h;
+  wrap.querySelectorAll('.mtab').forEach(b => {
+    b.addEventListener('click', () => swTab(b.getAttribute('data-tab')));
+  });
+}
+
+function renderAllPanels() {
+  const wrap=document.getElementById('mpanels-wrap');
+  if (!members.length) { wrap.innerHTML=''; return; }
+  members.forEach(n => {
+    if (!calSt[n]) calSt[n]={y:today.getFullYear(), m:today.getMonth()};
+    if (!_f[n]) _f[n]='all';
+  });
+  let h=`<div class="mpanel${aTab==='__ov__'?' active':''}" id="p-__ov__"><div class="pw">${renderOV()}</div></div>`;
+  members.forEach(n => {
+    h+=`<div class="mpanel${aTab===n?' active':''}" id="p-${n}"><div class="pw">${renderMP(n)}</div></div>`;
+  });
+  wrap.innerHTML=h;
+  members.forEach(n => { attachSubtabs(n); attachPrayerInputs(n); });
+}
+
+function swTab(name) {
+  aTab=name;
+  document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab')===name));
+  document.querySelectorAll('.mpanel').forEach(p => p.classList.remove('active'));
+  const t=document.getElementById('p-'+name);
+  if (t) t.classList.add('active');
+}
+
+/* ── OVERVIEW ── */
+function renderOV() {
+  let h='<div class="ov-grid">';
+  members.forEach(n => {
+    const rc=totalReadCh(n);
+    const pct=Math.round(rc/TOTAL*100);
+    const pt=totalPrayMin(n);
+    const totalT=rc*3+pt;
+    h+=`<div class="ov-card">
+      <div class="ov-nr"><div class="ov-av">${n.slice(0,2)}</div><span class="ov-un">${n}${n===curUser?' (나)':''}</span></div>
+      <div class="ov-mp"><div class="ov-mi" style="width:${pct}%"></div></div>
+      <div class="ov-info"><span>성경 <b>${pct}%</b></span><span>기도 <b>${pt}분</b></span></div>
+      <div class="ov-talent"><span class="coin"></span><b>${totalT}</b> 달란트</div>
+    </div>`;
+  });
+  return h+'</div>';
+}
+
+/* ── MEMBER PANEL ── */
+function renderMP(n) {
+  return `<div>
+    <div class="stabs" id="stabs-${n}">
+      <button class="stab active-bible" data-sub="bible">성경 읽기표</button>
+      <button class="stab prayer-tab" data-sub="prayer">기도 시간</button>
+      <button class="stab talent-tab" data-sub="talent">달란트</button>
+    </div>
+    <div id="sb-${n}" class="stc active">${renderBible(n,_f[n])}</div>
+    <div id="sp-${n}" class="stc">${renderPrayer(n,calSt[n])}</div>
+    <div id="st-${n}" class="stc">${renderTalent(n)}</div>
+    <div class="delete-zone">
+      <button class="delete-btn" data-delete="${n}">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="vertical-align:middle;margin-right:5px"><path d="M2 3.5h10M5.5 3.5V2.5a.5.5 0 01.5-.5h2a.5.5 0 01.5.5v1M3 3.5l.7 7a.5.5 0 00.5.5h5.6a.5.5 0 00.5-.5l.7-7" stroke="#b03030" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ${n} 참여자 삭제
+      </button>
+    </div>
+  </div>`;
+}
+
+function attachSubtabs(n) {
+  const tabs=document.getElementById('stabs-'+n); if(!tabs) return;
+  tabs.querySelectorAll('.stab').forEach(b => {
+    b.addEventListener('click', () => {
+      const sub=b.getAttribute('data-sub');
+      tabs.querySelectorAll('.stab').forEach(x => x.classList.remove('active-bible','active-prayer','active-talent'));
+      b.classList.add(sub==='bible'?'active-bible':sub==='prayer'?'active-prayer':'active-talent');
+      ['sb','sp','st'].forEach(p => { const el=document.getElementById(p+'-'+n); if(el) el.classList.remove('active'); });
+      const ids={bible:'sb',prayer:'sp',talent:'st'};
+      const el=document.getElementById(ids[sub]+'-'+n);
+      if (el) {
+        el.classList.add('active');
+        /* ★ 달란트 탭 클릭 시 항상 최신 데이터로 다시 렌더 */
+        if (sub==='talent') el.innerHTML=renderTalent(n);
+      }
+    });
+  });
+}
+
+function attachPrayerInputs(n) {
+  const el=document.getElementById('sp-'+n); if(!el) return;
+  el.querySelectorAll('.pi[data-pname]').forEach(inp => {
+    inp.addEventListener('input', () => { inp.className='pi'+(inp.value?' hv':''); });
+    inp.addEventListener('change', () => {
+      const pn=inp.dataset.pname, dk=inp.dataset.pdate;
+      const v=parseInt(inp.value)||0;
+      if (!D.prayer[pn]) D.prayer[pn]={};
+      if (v>0) { D.prayer[pn][dk]=v; inp.classList.add('hv'); }
+      else { delete D.prayer[pn][dk]; inp.classList.remove('hv'); }
+      saveLocal();
+      refreshTalent(n);
+      refreshPrayStats(n);
+      updateOV();
+    });
+  });
+}
+
+/* ── WEEKLY BANNERS ── */
+function wbBible(n) {
+  const wks=getAllWeeks(n).slice(-6);
+  let h='<div class="wb"><div class="wb-title">주별 성경 읽기</div><div class="wb-grid">';
+  wks.forEach(w => {
+    const c=getBibleCh(n,w.monDate,w.satDate);
+    h+=`<div class="wb-cell"><div class="wb-wk">${w.label}</div><div class="wb-val">${c}<span class="wb-unit">장</span></div></div>`;
+  });
+  return h+'</div></div>';
+}
+function wbPrayer(n,y,m) {
+  const wks=getWeeksInMonth(y,m);
+  let h='<div class="wb sky"><div class="wb-title">주별 기도 시간</div><div class="wb-grid">';
+  wks.forEach(w => {
+    const c=getPrayMin(n,w.monDate,w.satDate);
+    h+=`<div class="wb-cell"><div class="wb-wk">${w.label}</div><div class="wb-val">${c}<span class="wb-unit">분</span></div></div>`;
+  });
+  return h+'</div></div>';
+}
+
+/* ── BIBLE ── */
+function renderBible(n,f) {
+  const bd=D.bible[n]||{};
+  const rc=totalReadCh(n);
+  const pct=Math.round(rc/TOTAL*100);
+  let h=wbBible(n);
+  h+=`<div class="stats-row">
+    <div class="sc"><div class="sc-lbl">읽은 장</div><div class="sc-val">${rc}<span>장</span></div></div>
+    <div class="sc"><div class="sc-lbl">전체 진도</div><div class="sc-val">${pct}<span>%</span></div></div>
+    <div class="sc"><div class="sc-lbl">남은 장</div><div class="sc-val">${TOTAL-rc}<span>장</span></div></div>
+  </div>
+  <div class="prog-wrap">
+    <span style="font-size:11px;font-weight:700;color:var(--g-text);white-space:nowrap">전체 진도</span>
+    <div class="prog-out"><div class="prog-in" style="width:${pct}%"></div></div>
+    <span class="prog-pct">${pct}%</span>
+  </div>
+  <div class="fr">
+    <button class="fb${f==='all'?' active':''}" data-filter="all" data-name="${n}">전체</button>
+    <button class="fb${f==='ot'?' active':''}" data-filter="ot" data-name="${n}">구약</button>
+    <button class="fb${f==='nt'?' active':''}" data-filter="nt" data-name="${n}">신약</button>
+    <span class="tot-b">${rc} / ${TOTAL}</span>
+  </div>`;
+  const isMe=true; /* 모든 참여자 편집 가능 */
+  if (f!=='nt') { const ot=BOOKS.filter(b=>b.t==='ot'); h+=`<div class="tsec"><div class="ts">구약성경 — ${ot.length}권</div>`; ot.forEach(b=>{h+=brow(b,n,bd);}); h+='</div>'; }
+  if (f!=='ot') { const nt=BOOKS.filter(b=>b.t==='nt'); h+=`<div class="tsec"><div class="ts">신약성경 — ${nt.length}권</div>`; nt.forEach(b=>{h+=brow(b,n,bd);}); h+='</div>'; }
+  return h;
+}
+
+function brow(book,n,bd) {
+  let chs='';
+  for (let i=1; i<=book.ch; i++) {
+    const v=bd[book.name+':'+i];
+    const isRead=!!v;
+    const isToday=isRead && v && typeof v==='object' && v.date===todayStr;
+    const cls=isToday?'cb read-today':isRead?'cb read':'cb';
+    chs+=`<button class="${cls}" data-name="${n}" data-book="${book.name}" data-ch="${i}">${i}</button>`;
+  }
+  return `<div class="br"><span class="bn">${book.name}</span><div class="chs">${chs}</div></div>`;
+}
+
+/* ── PRAYER ── */
+function renderPrayer(n,st) {
+  const pd=D.prayer[n]||{};
+  const pref=`${st.y}-${String(st.m+1).padStart(2,'0')}-`;
+  let pt=0,pdays=0;
+  Object.keys(pd).forEach(k => { if(k.startsWith(pref)&&pd[k]>0){pt+=Number(pd[k]);pdays++;} });
+  const avg=pdays?Math.round(pt/pdays):0;
+  const months=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  let h=wbPrayer(n,st.y,st.m);
+  h+=`<div class="stats-row">
+    <div class="psc"><div class="psc-lbl">이달 합계</div><div class="psc-val">${pt}<span>분</span></div></div>
+    <div class="psc"><div class="psc-lbl">기도한 날</div><div class="psc-val">${pdays}<span>일</span></div></div>
+    <div class="psc"><div class="psc-lbl">하루 평균</div><div class="psc-val">${avg}<span>분</span></div></div>
+  </div>
+  <div class="cal-hdr">
+    <div class="cal-nav">
+      <button class="cn-btn" data-calname="${n}" data-dir="-1">‹</button>
+      <span class="cal-m">${st.y}년 ${months[st.m]}</span>
+      <button class="cn-btn" data-calname="${n}" data-dir="1">›</button>
+    </div>
+    <button class="fb" data-calreset="${n}">오늘</button>
+  </div><div class="cal-g">`;
+  ['일','월','화','수','목','금','토'].forEach((d,i) => { h+=`<div class="cdh${i===0?' sun':i===6?' sat':''}">${d}</div>`; });
+  const fd=new Date(st.y,st.m,1).getDay();
+  const dim=new Date(st.y,st.m+1,0).getDate();
+  for (let i=0;i<fd;i++) h+='<div class="cal-cell empty"></div>';
+  for (let d=1;d<=dim;d++) {
+    const dk=`${st.y}-${String(st.m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isT=todayStr===dk;
+    const dow=(fd+d-1)%7, dc=dow===0?'sun-c':dow===6?'sat-c':'';
+    const v=pd[dk]||'';
+    h+=`<div class="cal-cell ${dc}${isT?' tod':''}">
+      <span class="cd">${d}</span>
+      <div class="pi-w"><input class="pi${v?' hv':''}" type="number" inputmode="numeric" min="0" max="999" value="${v}" placeholder="0" data-pname="${n}" data-pdate="${dk}"><span class="pi-u">분</span></div>
+    </div>`;
+  }
+  return h+'</div>';
+}
+
+/* ── TALENT ── */
+function renderTalent(n) {
+  const weeks=getAllWeeks(n);
+  let totalT=0;
+  let cards='<div class="tw-grid">';
+  weeks.forEach(w => {
+    const bCnt=getBibleCh(n,w.monDate,w.satDate);
+    const pMin=getPrayMin(n,w.monDate,w.satDate);
+    const bT=bCnt*3, wT=bT+pMin;
+    totalT+=wT;
+    cards+=`<div class="tw-card">
+      <div class="tw-wk">${w.label}</div>
+      <div class="tw-row"><span>성경 ${bCnt}장</span><b>+${bT}</b></div>
+      <div class="tw-row"><span>기도 ${pMin}분</span><b>+${pMin}</b></div>
+      <div class="tw-tot"><span class="tw-tot-lbl">주간 합계</span><span class="tw-tot-val"><span class="coin"></span>${wT}</span></div>
+    </div>`;
+  });
+  cards+='</div>';
+  return `<div class="talent-total-card">
+    <div><div class="tt-left">전체 달란트 총합</div><div class="tt-sub">성경 1장 = 3달란트 · 기도 1분 = 1달란트</div></div>
+    <div class="tt-num">${totalT}<span>달란트</span></div>
+  </div>${cards}`;
+}
+
+/* ── REFRESH HELPERS ── */
+function refreshTalent(n) {
+  const el=document.getElementById('st-'+n);
+  if (el) el.innerHTML=renderTalent(n);   /* 항상 갱신 (탭 활성 여부 무관) */
+}
+function refreshBible(n) {
+  const el=document.getElementById('sb-'+n);
+  if (el) el.innerHTML=renderBible(n,_f[n]||'all');
+}
+function refreshPrayStats(n) {
+  const el=document.getElementById('sp-'+n); if(!el) return;
+  const st=calSt[n]; const pd=D.prayer[n]||{};
+  const pref=`${st.y}-${String(st.m+1).padStart(2,'0')}-`;
+  let pt=0,pdays=0;
+  Object.keys(pd).forEach(k => { if(k.startsWith(pref)&&pd[k]>0){pt+=Number(pd[k]);pdays++;} });
+  const avg=pdays?Math.round(pt/pdays):0;
+  const sv=el.querySelectorAll('.psc-val');
+  if(sv[0]) sv[0].innerHTML=pt+'<span>분</span>';
+  if(sv[1]) sv[1].innerHTML=pdays+'<span>일</span>';
+  if(sv[2]) sv[2].innerHTML=avg+'<span>분</span>';
+}
+function updateOV() {
+  const op=document.getElementById('p-__ov__');
+  if (op&&op.classList.contains('active')) { const pw=op.querySelector('.pw'); if(pw) pw.innerHTML=renderOV(); }
+}
+
+/* ── EVENT DELEGATION ── */
+document.getElementById('mpanels-wrap').addEventListener('click', e => {
+  /* Chapter button */
+  const cb=e.target.closest('.cb[data-name]');
+  if (cb) {
+    const n=cb.dataset.name, book=cb.dataset.book, ch=parseInt(cb.dataset.ch);
+    const k=book+':'+ch;
+    if (!D.bible[n]) D.bible[n]={};
+    if (D.bible[n][k]) delete D.bible[n][k];
+    else D.bible[n][k]={date:todayStr};
+    saveLocal();
+    refreshBible(n);
+    refreshTalent(n);
+    updateOV();
+    return;
+  }
+  /* Filter */
+  const fb=e.target.closest('.fb[data-filter]');
+  if (fb) {
+    const n=fb.dataset.name, f=fb.dataset.filter;
+    _f[n]=f;
+    const el=document.getElementById('sb-'+n);
+    if (el) el.innerHTML=renderBible(n,f);
+    return;
+  }
+  /* Cal nav */
+  const cn=e.target.closest('.cn-btn[data-calname]');
+  if (cn) {
+    const n=cn.dataset.calname, d=parseInt(cn.dataset.dir);
+    calSt[n].m+=d;
+    if (calSt[n].m>11){calSt[n].m=0;calSt[n].y++;}
+    if (calSt[n].m<0){calSt[n].m=11;calSt[n].y--;}
+    const el=document.getElementById('sp-'+n);
+    if (el) { el.innerHTML=renderPrayer(n,calSt[n]); attachPrayerInputs(n); }
+    return;
+  }
+  /* Cal reset */
+  const cr=e.target.closest('.fb[data-calreset]');
+  if (cr) {
+    const n=cr.dataset.calreset;
+    calSt[n]={y:today.getFullYear(),m:today.getMonth()};
+    const el=document.getElementById('sp-'+n);
+    if (el) { el.innerHTML=renderPrayer(n,calSt[n]); attachPrayerInputs(n); }
+    return;
+  }
+  /* Delete member */
+  const db=e.target.closest('.delete-btn[data-delete]');
+  if (db) {
+    const n=db.dataset.delete;
+    if (!confirm(`'${n}' 참여자와 모든 기록을 삭제할까요?\n이 작업은 되돌릴 수 없어요!`)) return;
+    members=members.filter(m=>m!==n);
+    D.members=members;
+    delete D.bible[n];
+    delete D.prayer[n];
+    if (curUser===n) {
+      curUser='';
+      const b=document.getElementById('cb');
+      b.style.display='none';
+    }
+    aTab=members.length?members[0]:'__ov__';
+    saveLocal();
+    fullRender();
+    return;
+  }
+});
+
+/* ── BOOT ── */
+loadLocal();
+fullRender();
+if (curUser) {
+  const b=document.getElementById('cb');
+  b.textContent=curUser+'님으로 접속 중'; b.style.display='inline-flex';
+}
+</script>
+</body>
+</html>
